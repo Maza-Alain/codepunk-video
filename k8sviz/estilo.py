@@ -24,3 +24,12 @@ def formato_vertical():
     config.frame_width = 9
     config.frame_height = 16
     config.background_color = BG
+
+# Tarjetas de código (YAML): fondo claro, texto negro, resaltado en color
+CARD_BG = "#F4F6FA"
+INK = "#1B2030"
+INK_MUTED = "#7A8499"
+HL_BLUE = "#1F55C9"
+HL_GREEN = "#0F8A5F"
+HL_AMBER = "#B86E00"
+HL_RED = "#D93636"
