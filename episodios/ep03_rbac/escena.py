@@ -8,7 +8,7 @@ from manim import (
 
 from k8sviz import (
     AMBER, FONT, GREEN, HL_AMBER, HL_BLUE, HL_GREEN, K8S_BLUE, MONO,
-    MUTED, RED, WHITE, Chip, Terminal, YamlCard, formato_vertical, paquete, peticion,
+    MUTED, RED, WHITE, Chip, Terminal, YamlCard, formato_vertical, outro_logo, paquete, peticion,
 )
 
 formato_vertical()
@@ -41,7 +41,7 @@ T = {
     "cierre": 52.49,        # Compruébalo sin romper nada con este comando de quiubcitiel.
     "outro": 56.69,         # ¡Siguenos para mas contenido educativo como este!
     "codepunk": 59.86,      # CodePunk
-    "fin": 61.40,           # la voz termina en 60.7 s; después va la animación del logo
+    "fin": 62.30,           # la voz termina en 60.7 s; el logo queda en pantalla hasta aquí
 }
 LIMPIAR = 0.5
 
@@ -105,7 +105,7 @@ class Escena(Scene):
         self.evaluacion()    # 31.6–44.9 s
         self.aditivo()       # 44.9–52.5 s
         self.cierre()        # 52.5–56.7 s
-        self.outro()         # 56.7–61.4 s (+ animación del logo)
+        self.outro()         # 56.7–62.3 s (logo común de CodePunk)
 
     # ---------------------------------------------------------------- 0
     def gancho(self):
@@ -280,10 +280,4 @@ class Escena(Scene):
 
     # ---------------------------------------------------------------- outro
     def outro(self):
-        sigue = nota("Síguenos para más", WHITE, 44).move_to(UP * 0.6)
-        handle = Text("@codepunk", font=MONO, weight=BOLD, font_size=44, color=AMBER).move_to(DOWN * 0.6)
-        self.play(FadeIn(sigue, shift=UP * 0.2), run_time=0.6)
-        # Aquí entrará la animación del logo de CodePunk (al decir "CodePunk").
-        self.hasta("codepunk")
-        self.play(FadeIn(handle, scale=1.2), run_time=0.5)
-        self.hasta("fin")
+        outro_logo(self, codepunk=T["codepunk"], fin=T["fin"])

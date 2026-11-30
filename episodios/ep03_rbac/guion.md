@@ -1,6 +1,6 @@
 # EP03 · RBAC I — RBAC no tiene *deny*
 
-Duración: la voz (ElevenLabs) dura ~56 s sin el outro; con el outro y el logo debe pasar de 61 s (TikTok solo paga videos de más de 1 min).
+Duración: la voz (ElevenLabs) dura ~56 s sin el outro; con el outro el video dura 62.3 s (TikTok solo paga videos de más de 1 min).
 Basado en las notas manuales de "Seguridad · ① RBAC".
 La narración es el texto exacto que se manda al TTS (por eso "quiubcitiel" va escrito como se pronuncia). Los tiempos salen de la voz de ElevenLabs (60.7 s), medidos con `ffmpeg silencedetect`; las marcas por frase están en el diccionario `T` de `escena.py`.
 
@@ -12,7 +12,7 @@ La narración es el texto exacto que se manda al TTS (por eso "quiubcitiel" va e
 | 31.6–44.9 s | `evaluacion()` | GET ✓, DELETE ✗ 403 | En este ejemplo, Si la service account llamada ci-bot pide la lista de Pods: ¡permitido! ¿Borrar uno? ¡403!. No porque algo lo prohíba, sino porque nadie lo permitió. |
 | 44.9–52.5 s | `aditivo()` | pod-reader + pod-deleter = permisos efectivos; DELETE ✓ | ¿Y si le asigno otro Role con delete? ¡Los permisos se suman! RBAC es aditivo: nunca resta. |
 | 52.5–56.7 s | `cierre()` | `kubectl auth can-i delete pods --as=system:serviceaccount:dev:ci-bot` → yes | Compruébalo sin romper nada con este comando de quiubcitiel. |
-| 56.7–61.4 s | outro | Animación breve del logo CodePunk | ¡Siguenos para mas contenido educativo como este! CodePunk |
+| 56.7–62.3 s | outro | Outro común (`k8sviz.outro_logo`): Síguenos para más + logo animado + por Alain Maza + @codepunk | ¡Siguenos para mas contenido educativo como este! CodePunk |
 
 ## Colores en los YAML
 - Ámbar: *qué* (apiGroups, resources) y *a quién* (subjects)
