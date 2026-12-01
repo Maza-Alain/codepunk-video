@@ -71,12 +71,14 @@ class YamlCard(VGroup):
 class Terminal(VGroup):
     """Terminal oscura con prompt, comando y salida."""
 
-    def __init__(self, cmd, salida="", color_salida=GREEN, ancho=8.2, font_size=20, **kw):
+    def __init__(self, cmd, salida="", color_salida=GREEN, ancho=8.2, font_size=20,
+                 salida_size=None, **kw):
         super().__init__(**kw)
         self.cmd = Text("$ " + cmd, font=MONO, font_size=font_size, color="#E6EAF2", line_spacing=0.9)
         partes = [self.cmd]
         if salida:
-            self.salida = Text(salida, font=MONO, weight=BOLD, font_size=font_size + 4, color=color_salida)
+            self.salida = Text(salida, font=MONO, weight=BOLD, font_size=salida_size or font_size + 4,
+                               color=color_salida, line_spacing=0.9)
             partes.append(self.salida)
         cuerpo = VGroup(*partes).arrange(DOWN, buff=0.2, aligned_edge=LEFT)
         self.fondo = RoundedRectangle(corner_radius=0.2, width=ancho, height=cuerpo.height + 0.7,
