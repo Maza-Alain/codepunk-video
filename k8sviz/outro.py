@@ -20,7 +20,7 @@ from .estilo import AMBER, FONT, MONO, MUTED, WHITE
 
 LOGO_SVG = os.path.join(os.path.dirname(__file__), "assets", "codepunk_logo.svg")
 LOGO_TURQUESA = "#3EB7BB"
-HANDLE = os.getenv("CP_HANDLE", "@codepunk")
+HANDLE = os.getenv("CP_HANDLE", "@codepunk.digital")
 
 
 def _hasta(scene, t):

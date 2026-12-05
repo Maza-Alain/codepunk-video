@@ -30,7 +30,7 @@ Basado en las notas manuales de "Seguridad · ① RBAC". **Publicado** (finales 
 | | `se_suman` | = permisos efectivos de ci-bot: get · list · watch · delete |
 | | `nunca_resta` | `DELETE /pods/web` ✓ + "Los permisos se suman. Nunca restan." |
 | `cierre()` | `cierre` | `kubectl auth can-i delete pods --as=system:serviceaccount:dev:ci-bot` → yes |
-| outro | `outro` · `codepunk` | outro común (`k8sviz.outro_logo`): Síguenos para más + logo + por Alain Maza + @codepunk |
+| outro | `outro` · `codepunk` | outro común (`k8sviz.outro_logo`): Síguenos para más + logo + por Alain Maza + @codepunk.digital |
 
 ## Narración (texto enviado a ElevenLabs)
 
