@@ -72,9 +72,11 @@ class Terminal(VGroup):
     """Terminal oscura con prompt, comando y salida."""
 
     def __init__(self, cmd, salida="", color_salida=GREEN, ancho=8.2, font_size=20,
-                 salida_size=None, **kw):
+                 salida_size=None, t2c=None, **kw):
         super().__init__(**kw)
-        self.cmd = Text("$ " + cmd, font=MONO, font_size=font_size, color="#E6EAF2", line_spacing=0.9)
+        # t2c: colorea fragmentos del comando, ej. {"-n dev": GREEN}
+        self.cmd = Text("$ " + cmd, font=MONO, font_size=font_size, color="#E6EAF2",
+                        line_spacing=0.9, t2c=t2c or {})
         partes = [self.cmd]
         if salida:
             self.salida = Text(salida, font=MONO, weight=BOLD, font_size=salida_size or font_size + 4,

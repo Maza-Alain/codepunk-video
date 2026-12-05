@@ -28,7 +28,10 @@ Basado en las notas manuales de "Seguridad · ① RBAC" (Role/ClusterRole, bindi
 | | `view_edit` | ClusterRoles predefinidos `view` y `edit` |
 | `cluster_scoped()` | `scoped` | Node y PV dentro del cluster pero fuera de los namespaces |
 | | `solo_crb` | "ClusterRole + ClusterRoleBinding" |
-| `cierre()` | `cierre` | `kubectl create rolebinding dev-view --clusterrole=view --serviceaccount=dev:ci-bot -n dev` → created |
+| `cierre()` | `cierre` | etiqueta "5 Pruébalo" |
+| | `cmd_cr` | `kubectl create clusterrole pod-reader --verb=get,list,watch --resource=pods` → created |
+| | `cmd_rb` | `kubectl create rolebinding ci-bot-dev --clusterrole=pod-reader --serviceaccount=dev:ci-bot -n dev` → created · `-n dev` en verde + "→ solo dev" |
+| | `cmd_crb` | `kubectl create clusterrolebinding ci-bot-all --clusterrole=pod-reader --serviceaccount=dev:ci-bot` → created · "→ todo el cluster" (azul) |
 | outro | `outro` · `codepunk` | outro común (`k8sviz.outro_logo`) |
 
 Las marcas pueden ir a media frase (por ejemplo, `{c_no_existe}` justo antes de "No existe"). Si quieres que algo aparezca en otra palabra, mueve la marca en `narracion.txt` y vuelve a correr `make voz`: recalcula los tiempos sin gastar créditos.
@@ -42,4 +45,6 @@ Las marcas pueden ir a media frase (por ejemplo, `{c_no_existe}` justo antes de 
 - Un ClusterRoleBinding solo puede referenciar un ClusterRole; un RoleBinding puede referenciar un Role o un ClusterRole.
 - `view`, `edit` y `admin` son ClusterRoles predefinidos (user-facing roles), pensados para darse por namespace con un RoleBinding.
 - Recursos cluster-scoped: nodes, persistentvolumes, namespaces, storageclasses… `kubectl api-resources --namespaced=false` los lista.
-- Salida real del cierre: `rolebinding.rbac.authorization.k8s.io/dev-view created`.
+- Cierre: el mismo ClusterRole con dos bindings demuestra la idea del episodio (el binding decide dónde). Son los tres comandos imperativos base de RBAC para el CKAD.
+- Salidas reales: `clusterrole.rbac.authorization.k8s.io/pod-reader created`, `rolebinding.rbac.authorization.k8s.io/ci-bot-dev created`, `clusterrolebinding.rbac.authorization.k8s.io/ci-bot-all created`.
+- Para LinkedIn: con `--dry-run=client -o yaml` cada comando imprime el YAML en vez de crearlo.

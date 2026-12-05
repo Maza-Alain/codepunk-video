@@ -14,6 +14,6 @@
 
 {scoped}Pero nodes y persistent volumes no viven en ningún namespace. {solo_crb}Para ellos solo sirve ClusterRole con ClusterRoleBinding.
 
-{cierre}Pruébalo con este comando de quiubcitiel.
+{cierre}Pruébalo con estos comandos de quiubcitiel: {cmd_cr}crea el ClusterRole, {cmd_rb}dáselo en un solo namespace con un RoleBinding, {cmd_crb}o en todo el cluster con un ClusterRoleBinding.
 
 {outro}¡Síguenos para más contenido educativo como este! {codepunk}CodePunk

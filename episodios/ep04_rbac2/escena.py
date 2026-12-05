@@ -39,10 +39,13 @@ T_ESTIMADO = {
     "view_edit": 43.00,       # como los ClusterRoles view y edit que ya trae Kubernetes.
     "scoped": 48.00,          # Pero nodes y persistent volumes no viven en ningún namespace.
     "solo_crb": 51.60,        # Para ellos solo sirve ClusterRole con ClusterRoleBinding.
-    "cierre": 55.50,          # Pruébalo con este comando de quiubcitiel.
-    "outro": 58.50,           # ¡Síguenos para más contenido educativo como este!
-    "codepunk": 61.70,        # CodePunk
-    "fin": 64.10,
+    "cierre": 55.50,          # Pruébalo con estos comandos de quiubcitiel:
+    "cmd_cr": 57.60,          #   crea el ClusterRole,
+    "cmd_rb": 58.80,          #   dáselo en un solo namespace con un RoleBinding,
+    "cmd_crb": 61.20,         #   o en todo el cluster con un ClusterRoleBinding.
+    "outro": 63.60,           # ¡Síguenos para más contenido educativo como este!
+    "codepunk": 66.80,        # CodePunk
+    "fin": 68.40,
 }
 T, VOZ = cargar_tiempos("ep04_rbac2", T_ESTIMADO)
 LIMPIAR = 0.5
@@ -330,17 +333,53 @@ class Escena(Scene):
 
     # ---------------------------------------------------------------- 5
     def cierre(self):
+        """Mismo ClusterRole, dos bindings: el binding decide dónde."""
         sec = seccion(5, "Pruébalo")
-        term = Terminal(
-            "kubectl create rolebinding dev-view \\\n"
-            "    --clusterrole=view \\\n"
-            "    --serviceaccount=dev:ci-bot -n dev",
-            "rolebinding.rbac.authorization.k8s.io/\ndev-view created",
+        self.play(FadeIn(sec), run_time=0.5)
+
+        cr = Terminal(
+            "kubectl create clusterrole pod-reader \\\n"
+            "    --verb=get,list,watch --resource=pods",
+            "clusterrole.rbac.authorization.k8s.io/\npod-reader created",
             salida_size=20,
-        ).move_to(UP * 3.0)
-        encajar(term, 8.4)
-        self.play(FadeIn(sec), FadeIn(term.fondo), Write(term.cmd), run_time=1.4)
-        self.play(FadeIn(term.salida, shift=UP * 0.15), run_time=0.5)
+        )
+        rb = Terminal(
+            "kubectl create rolebinding ci-bot-dev \\\n"
+            "    --clusterrole=pod-reader \\\n"
+            "    --serviceaccount=dev:ci-bot -n dev",
+            "rolebinding.rbac.authorization.k8s.io/\nci-bot-dev created",
+            salida_size=20, t2c={"-n dev": GREEN},
+        )
+        crb = Terminal(
+            "kubectl create clusterrolebinding ci-bot-all \\\n"
+            "    --clusterrole=pod-reader \\\n"
+            "    --serviceaccount=dev:ci-bot",
+            "clusterrolebinding.rbac.authorization.k8s.io/\nci-bot-all created",
+            salida_size=20,
+        )
+        terms = VGroup(cr, rb, crb).arrange(DOWN, buff=0.35)
+        for t in terms:
+            encajar(t, 8.4)
+        terms.next_to(sec, DOWN, buff=0.5).set_x(0)
+
+        # Etiqueta a la derecha de la última línea de salida: dónde aplica
+        def etiqueta(term, texto, color):
+            e = nota(texto, color, 24)
+            e.align_to(term.fondo, RIGHT).shift(LEFT * 0.35)
+            e.set_y(term.salida[-1].get_y())  # último glifo = última línea de salida
+            return e
+
+        e_rb = etiqueta(rb, "→ solo dev", GREEN)
+        e_crb = etiqueta(crb, "→ todo el cluster", K8S_BLUE)
+
+        for marca, term, extra in (("cmd_cr", cr, None), ("cmd_rb", rb, e_rb), ("cmd_crb", crb, e_crb)):
+            self.hasta(marca)
+            self.play(FadeIn(term.fondo), Write(term.cmd), run_time=1.0)
+            anims = [FadeIn(term.salida, shift=UP * 0.15)]
+            if extra is not None:
+                anims.append(FadeIn(extra, scale=1.2))
+            self.play(*anims, run_time=0.5)
+
         self.limpiar("outro")
 
     # ---------------------------------------------------------------- outro
