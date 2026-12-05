@@ -3,7 +3,7 @@
 Duración objetivo: 61–65 s con el outro (~145 palabras).
 Basado en las notas manuales de "Seguridad · ① RBAC" (Role/ClusterRole, bindings, RoleBinding + ClusterRole, recursos cluster-scoped). Los subresources pasan al EP05.
 
-**Narración en BORRADOR:** reescríbela a tu estilo, genera la voz con ElevenLabs y pásamela. Los tiempos del diccionario `T` en `escena.py` son estimados (~2.5 palabras/s) y se reemplazan con los reales medidos con `ffmpeg silencedetect`.
+**Narración en BORRADOR.** El texto que se manda al TTS vive en `narracion.txt` (con las marcas `{nombre}`); la columna de abajo es solo referencia. Reescribe `narracion.txt` a tu estilo y corre `make voz EP=ep04_rbac2`: genera la voz y `audio/ep04_rbac2/tiempos.json`, que reemplaza los tiempos estimados de `T_ESTIMADO`.
 
 | Tiempo (estimado) | Fase en `escena.py` | Pantalla | Narración (borrador) |
 |---|---|---|---|

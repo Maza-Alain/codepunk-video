@@ -33,9 +33,17 @@ Los videos quedan en `media/<episodio>/videos/...`. Para bajarlos a Windows:
 `scp usuario@ip-vm:~/codepunk-reels/media/ep03_rbac/videos/escena/1920p60/Escena.mp4 .`
 
 ### Episodio nuevo
-1. `cp -r episodios/ep03_rbac episodios/ep04_rbac2`
-2. Escribe `guion.md` y luego `escena.py` (clase `Escena`, con `formato_vertical()` arriba)
-3. `make preview EP=ep04_rbac2`, itera y después `make render`
+1. `cp -r episodios/ep04_rbac2 episodios/ep05_tema`
+2. Escribe `guion.md`, `narracion.txt` (texto exacto para el TTS con marcas `{nombre}`) y `escena.py`
+3. `make voz EP=ep05_tema` → voz de ElevenLabs + `audio/ep05_tema/tiempos.json`
+4. `make preview EP=ep05_tema`, itera y al final `make final EP=ep05_tema` → `salida/ep05_tema.mp4`
+
+### Voz (ElevenLabs)
+- Configuración común en `voz.json` (voz, modelo `eleven_v4`, formato). La API key va en `.env` (`ELEVENLABS_API_KEY=...`, `chmod 600`), nunca en git.
+- `make voz` corre en la VM (necesita red), no en el contenedor de render.
+- Solo llama a la API si cambió el texto o `voz.json`. Si solo mueves marcas, recalcula los tiempos sin gastar créditos. `FORCE=1` genera una toma nueva; la anterior queda en `voz.prev.mp3`.
+- En la escena: `T, VOZ = cargar_tiempos("ep05_tema", T_ESTIMADO)`. Sin voz usa los estimados; con voz, `fin` = duración + 1.6 s para el logo.
+- Las marcas van entre llaves porque Eleven v4 usa corchetes para sus audio tags (`[excited]`).
 
 ## Seguridad del contenedor
 El render corre con `--network=none`, `--cap-drop=ALL`, `no-new-privileges` y uid sin privilegios.

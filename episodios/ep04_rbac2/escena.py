@@ -1,6 +1,5 @@
 """EP04 · RBAC II: Role vs ClusterRole, combinaciones de bindings,
 RoleBinding + ClusterRole y recursos cluster-scoped."""
-import os
 
 from manim import (
     BOLD, DOWN, LEFT, RIGHT, UP, Arrow, DashedVMobject, FadeIn, FadeOut, Indicate, Line,
@@ -12,17 +11,15 @@ from manim import (
 
 from k8sviz import (
     AMBER, FONT, GREEN, HL_AMBER, HL_BLUE, HL_GREEN, K8S_BLUE, MONO, MUTED, RED, WHITE,
-    Chip, Terminal, YamlCard, formato_vertical, outro_logo,
+    Chip, Terminal, YamlCard, cargar_tiempos, formato_vertical, outro_logo,
 )
 
 formato_vertical()
 
-# Voz (ElevenLabs). Fuera de git: audio/ep04_rbac2/voz.wav o voz.mp3.
-VOZ = next((f for f in ("audio/ep04_rbac2/voz.wav", "audio/ep04_rbac2/voz.mp3") if os.path.exists(f)), None)
-
-# Segundo (absoluto) en que empieza cada frase. ESTIMADOS (~2.5 palabras/s) hasta
-# tener la voz real; entonces se miden con ffmpeg silencedetect y solo cambia esto.
-T = {
+# Segundo (absoluto) en que empieza cada marca de narracion.txt. Estos son
+# ESTIMADOS (~2.5 palabras/s) para poder hacer preview sin voz; `make voz`
+# genera audio/ep04_rbac2/tiempos.json y cargar_tiempos() los reemplaza.
+T_ESTIMADO = {
     "gancho": 0.00,           # Un ClusterRole no siempre da permisos en todo el cluster.
     "alcance": 4.60,          # Un Role da permisos dentro de un namespace.
     "clusterrole": 7.80,      # Un ClusterRole los define para todo el cluster.
@@ -44,6 +41,7 @@ T = {
     "codepunk": 61.70,        # CodePunk
     "fin": 64.10,
 }
+T, VOZ = cargar_tiempos("ep04_rbac2", T_ESTIMADO)
 LIMPIAR = 0.5
 
 BINDING_YAML = """
