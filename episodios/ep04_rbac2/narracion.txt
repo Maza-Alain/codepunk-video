@@ -1,15 +1,16 @@
 # Texto EXACTO que se manda a ElevenLabs (las líneas con # se ignoran).
-# {marca} = aquí empieza una animación; el nombre debe existir en T de escena.py.
+# {marca} = aquí empieza una animación (puede ir a media frase); el nombre debe
+# existir en T_ESTIMADO de escena.py.
 # Puedes cambiar las palabras libremente; si mueves o quitas una marca, avísame.
 # BORRADOR: reescríbelo a tu estilo y luego: make voz EP=ep04_rbac2
 
-{gancho}Un ClusterRole no siempre da permisos en todo el cluster.
+{gancho}Un ClusterRole no siempre da permisos en {todo_cluster}todo el cluster.
 
 {alcance}Un Role da permisos dentro de un namespace. {clusterrole}Un ClusterRole los define para todo el cluster. {sin_binding}Pero ninguno hace nada solo: {decide}el binding decide a quién y dónde se aplican.
 
-{c_rb}Role con RoleBinding: un namespace. {c_crb}ClusterRole con ClusterRoleBinding: todo el cluster. {c_invalido}¿Role con ClusterRoleBinding? No existe: {c_solo_cr}un ClusterRoleBinding solo apunta a ClusterRoles. {c_cuarta}¿Y la cuarta?
+{c_rb}Role con RoleBinding: un namespace. {c_crb}ClusterRole con ClusterRoleBinding: {c_crb_todo}todo el cluster. {c_invalido}¿Role con ClusterRoleBinding? {c_no_existe}No existe: {c_solo_cr}un ClusterRoleBinding solo apunta a ClusterRoles. {c_cuarta}¿Y la cuarta?
 
-{combo}Un RoleBinding puede apuntar a un ClusterRole. {acotado}Sus permisos quedan acotados al namespace del binding. {reutilizas}Así defines el rol una vez y lo reutilizas en cada namespace, {view_edit}como los ClusterRoles view y edit que ya trae Kubernetes.
+{combo}Un RoleBinding puede apuntar a un ClusterRole. {acotado}Sus permisos quedan acotados al namespace del binding. Así defines el rol una vez y {reutilizas}lo reutilizas en cada namespace, {view_edit}como los ClusterRoles view y edit que ya trae Kubernetes.
 
 {scoped}Pero nodes y persistent volumes no viven en ningún namespace. {solo_crb}Para ellos solo sirve ClusterRole con ClusterRoleBinding.
 

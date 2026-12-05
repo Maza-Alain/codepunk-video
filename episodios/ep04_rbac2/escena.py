@@ -20,19 +20,22 @@ formato_vertical()
 # ESTIMADOS (~2.5 palabras/s) para poder hacer preview sin voz; `make voz`
 # genera audio/ep04_rbac2/tiempos.json y cargar_tiempos() los reemplaza.
 T_ESTIMADO = {
-    "gancho": 0.00,           # Un ClusterRole no siempre da permisos en todo el cluster.
+    "gancho": 0.00,           # Un ClusterRole no siempre da permisos en
+    "todo_cluster": 3.00,     #   todo el cluster.
     "alcance": 4.60,          # Un Role da permisos dentro de un namespace.
     "clusterrole": 7.80,      # Un ClusterRole los define para todo el cluster.
     "sin_binding": 11.40,     # Pero ninguno hace nada solo:
     "decide": 13.60,          # el binding decide a quién y dónde se aplican.
     "c_rb": 18.00,            # Role con RoleBinding: un namespace.
-    "c_crb": 20.80,           # ClusterRole con ClusterRoleBinding: todo el cluster.
-    "c_invalido": 24.20,      # ¿Role con ClusterRoleBinding? No existe:
+    "c_crb": 20.80,           # ClusterRole con ClusterRoleBinding:
+    "c_crb_todo": 22.40,      #   todo el cluster.
+    "c_invalido": 24.20,      # ¿Role con ClusterRoleBinding?
+    "c_no_existe": 25.60,     #   No existe:
     "c_solo_cr": 26.60,       # un ClusterRoleBinding solo apunta a ClusterRoles.
     "c_cuarta": 29.80,        # ¿Y la cuarta?
     "combo": 31.50,           # Un RoleBinding puede apuntar a un ClusterRole.
     "acotado": 34.60,         # Sus permisos quedan acotados al namespace del binding.
-    "reutilizas": 38.60,      # Así defines el rol una vez y lo reutilizas en cada namespace,
+    "reutilizas": 39.80,      # (Así defines el rol una vez y) lo reutilizas en cada namespace,
     "view_edit": 43.00,       # como los ClusterRoles view y edit que ya trae Kubernetes.
     "scoped": 48.00,          # Pero nodes y persistent volumes no viven en ningún namespace.
     "solo_crb": 51.60,        # Para ellos solo sirve ClusterRole con ClusterRoleBinding.
@@ -133,7 +136,7 @@ class Escena(Scene):
         encajar(cr, 8.2)
         self.play(FadeIn(cr, scale=1.2), run_time=0.7)
         self.play(Write(pregunta), run_time=1.0)
-        self.hasta("alcance", antes=1.6)  # al decir "...todo el cluster"
+        self.hasta("todo_cluster")
         self.play(FadeIn(no, scale=1.3), run_time=0.5)
         self.limpiar("alcance")
 
@@ -215,11 +218,11 @@ class Escena(Scene):
         # ClusterRole + ClusterRoleBinding
         self.hasta("c_crb")
         crb = contenido(1, 1, "✓", "todo el\ncluster", GREEN)
-        self.hasta("c_crb", antes=-1.6)  # al decir "...todo el cluster"
+        self.hasta("c_crb_todo")
         self.play(FadeIn(crb, scale=1.2), run_time=0.5)
 
         # Role + ClusterRoleBinding: no existe
-        self.hasta("c_invalido", antes=-1.4)  # al decir "No existe"
+        self.hasta("c_no_existe")
         inval = contenido(0, 1, "✗", "no existe", RED)
         self.play(FadeIn(inval, scale=1.2), run_time=0.5)
 
@@ -265,8 +268,8 @@ class Escena(Scene):
         solo = nota("solo dentro de dev", GREEN, 30).next_to(nss, DOWN, buff=0.35)
         self.play(FadeIn(solo, shift=UP * 0.2), run_time=0.5)
 
-        # "Así defines el rol una vez y lo reutilizas en cada namespace"
-        self.hasta("reutilizas", antes=-1.2)
+        # "...y lo reutilizas en cada namespace"
+        self.hasta("reutilizas")
         anims = []
         for ns in nss[1:]:
             f = Arrow(crole.get_bottom(), ns.caja.get_top(), buff=0.1, color=GREEN, stroke_width=5)
