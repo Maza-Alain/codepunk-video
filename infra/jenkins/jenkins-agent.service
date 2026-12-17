@@ -1,0 +1,24 @@
+# Agente de Jenkins que corre en el host como el usuario codepunk.
+# Ejecuta `make voz/preview/final` con el mismo Podman rootless que usas a mano.
+# Se conecta al controller por WebSocket (no hay que abrir el puerto 50000).
+# Instalar en: ~/.config/systemd/user/jenkins-agent.service
+# El secreto del nodo va en ~/.config/jenkins-agent/secret (chmod 600).
+[Unit]
+Description=Jenkins agent (host codepunk)
+After=jenkins.service
+Wants=jenkins.service
+
+[Service]
+ExecStartPre=/usr/bin/mkdir -p %h/jenkins-agent
+ExecStartPre=/usr/bin/curl -sfo %h/jenkins-agent/agent.jar http://127.0.0.1:8080/jnlpJars/agent.jar
+ExecStart=/usr/bin/java -jar %h/jenkins-agent/agent.jar \
+    -url http://127.0.0.1:8080/ \
+    -name codepunk-host \
+    -secret @%h/.config/jenkins-agent/secret \
+    -webSocket \
+    -workDir %h/jenkins-agent
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target

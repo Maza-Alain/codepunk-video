@@ -1,0 +1,22 @@
+# Quadlet: Jenkins controller como contenedor Podman rootless (usuario codepunk).
+# Instalar en: ~/.config/containers/systemd/jenkins.container
+# Solo escucha en 127.0.0.1; se publica a tus dispositivos con `tailscale serve`.
+[Unit]
+Description=Jenkins controller (codepunk)
+
+[Container]
+Image=docker.io/jenkins/jenkins:lts-jdk21
+ContainerName=jenkins
+PublishPort=127.0.0.1:8080:8080
+Volume=jenkins_home:/var/jenkins_home
+Environment="JAVA_OPTS=-Xmx1g -Djava.awt.headless=true"
+DropCapability=ALL
+NoNewPrivileges=true
+AutoUpdate=registry
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target
