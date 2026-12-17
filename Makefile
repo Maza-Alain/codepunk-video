@@ -4,7 +4,8 @@
 #   make render  EP=ep03_rbac       -> render final 1080x1920
 #   make frame   EP=ep03_rbac       -> solo el último cuadro (PNG)
 #   make voz     EP=ep04_rbac2      -> voz ElevenLabs + tiempos (FORCE=1 regenera)
-#   make final   EP=ep04_rbac2      -> render final y copia a salida/<EP>.mp4
+#   make srt     EP=ep04_rbac2      -> subtítulos .srt desde la alineación (sin gastar créditos)
+#   make final   EP=ep04_rbac2      -> render final y copia a salida/<EP>.mp4 (+ .srt)
 
 IMAGE ?= codepunk-manim:dev
 EP    ?= ep03_rbac
@@ -21,7 +22,7 @@ RUN := podman run --rm \
 	-v $(CURDIR):/manim:Z \
 	$(IMAGE)
 
-.PHONY: build preview render frame voz final clean
+.PHONY: build preview render frame voz srt final clean
 
 build:
 	podman build -t $(IMAGE) .
@@ -38,10 +39,15 @@ frame:
 # Corre en el host (necesita red); el contenedor de render sigue sin red.
 voz:
 	python3 tools/voz.py $(EP) $(if $(FORCE),--force,)
+	python3 tools/subtitulos.py $(EP)
+
+srt:
+	python3 tools/subtitulos.py $(EP)
 
 final: render
 	mkdir -p salida
 	cp media/$(EP)/videos/escena/1920p60/$(SCENE).mp4 salida/$(EP).mp4
+	@if [ -f audio/$(EP)/subtitulos.srt ]; then cp audio/$(EP)/subtitulos.srt salida/$(EP).srt; echo "-> salida/$(EP).srt"; fi
 	@echo "-> salida/$(EP).mp4"
 
 clean:

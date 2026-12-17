@@ -45,6 +45,11 @@ Los videos quedan en `media/<episodio>/videos/...`. Para bajarlos a Windows:
 - En la escena: `T, VOZ = cargar_tiempos("ep05_tema", T_ESTIMADO)`. Sin voz usa los estimados; con voz, `fin` = duración + 1.6 s para el logo.
 - Las marcas van entre llaves porque Eleven v4 usa corchetes para sus audio tags (`[excited]`).
 
+### Subtítulos (.srt)
+- `make voz` también genera `audio/<EP>/subtitulos.srt`; `make srt EP=...` los regenera sin gastar créditos (usa `alignment.json`).
+- No se queman en el video: el `.srt` se sube aparte (YouTube, TikTok, LinkedIn). `make final` lo copia a `salida/<EP>.srt`.
+- `fonetica.json` traduce lo escrito para la voz a cómo se lee (`"quiubcitiel": "kubectl"`). Agrega ahí cada término nuevo.
+
 ## Seguridad del contenedor
 El render corre con `--network=none`, `--cap-drop=ALL`, `no-new-privileges` y uid sin privilegios.
 Esto importa en la fase 3, cuando el código de las escenas lo genere un LLM.
