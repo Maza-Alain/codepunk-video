@@ -46,7 +46,7 @@ mkdir -p ~/.config/jenkins-agent ~/.config/systemd/user
 echo 'PEGA_EL_SECRET' > ~/.config/jenkins-agent/secret && chmod 600 ~/.config/jenkins-agent/secret
 cp infra/jenkins/jenkins-agent.service ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user enable --now jenkins jenkins-agent
+systemctl --user enable --now jenkins-agent   # jenkins arranca solo por el [Install] del Quadlet
 journalctl --user -u jenkins-agent -n 20     # debe decir "Connected"
 ```
 
