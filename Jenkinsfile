@@ -24,19 +24,23 @@ pipeline {
 
     environment {
         DATA = '/home/codepunk/codepunk-data'
+        // Los parámetros se pasan explícitos al shell: en el primer build (y al
+        // agregar parámetros nuevos) Jenkins no los exporta como variables.
+        EP   = "${params.EP ?: 'ep04_rbac2'}"
+        MODO = "${params.MODO ?: 'preview'}"
     }
 
     stages {
         stage('Preparar') {
             steps {
                 script {
-                    if (!(params.EP ==~ /ep\d{2}_[a-z0-9_]+/)) {
-                        error "EP inválido: '${params.EP}' (formato epXX_tema)"
+                    if (!(env.EP ==~ /ep\d{2}_[a-z0-9_]+/)) {
+                        error "EP inválido: '${env.EP}' (formato epXX_tema)"
                     }
-                    if (!fileExists("episodios/${params.EP}/escena.py")) {
-                        error "No existe episodios/${params.EP}/escena.py"
+                    if (!fileExists("episodios/${env.EP}/escena.py")) {
+                        error "No existe episodios/${env.EP}/escena.py"
                     }
-                    currentBuild.displayName = "#${env.BUILD_NUMBER} ${params.EP} · ${params.MODO}"
+                    currentBuild.displayName = "#${env.BUILD_NUMBER} ${env.EP} · ${env.MODO}"
                 }
                 sh '''
                     mkdir -p "$DATA/audio/$EP" "audio/$EP"
@@ -48,7 +52,7 @@ pipeline {
         }
 
         stage('Voz') {
-            when { expression { fileExists("episodios/${params.EP}/narracion.txt") } }
+            when { expression { fileExists("episodios/${env.EP}/narracion.txt") } }
             environment {
                 REGENERAR_VOZ_FLAG = "${params.REGENERAR_VOZ ? 'FORCE=1' : ''}"
             }
@@ -64,7 +68,7 @@ pipeline {
         stage('Render') {
             steps {
                 script {
-                    if (params.MODO == 'final') {
+                    if (env.MODO == 'final') {
                         sh 'make final EP="$EP"'
                     } else {
                         sh '''
