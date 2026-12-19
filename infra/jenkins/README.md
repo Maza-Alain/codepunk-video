@@ -71,3 +71,30 @@ journalctl --user -u jenkins-agent -n 20     # debe decir "Connected"
 4. Guarda, corre **Construir ahora** una vez (Jenkins lee los parámetros) y después **Build with Parameters**.
 
 El MP4 y el `.srt` quedan como artefactos del build (descargables desde el cel). En la siguiente fase se suben también a Drive.
+
+## 6. Salida a Google Drive (rclone)
+Alcance **`drive.file`**: rclone solo ve y modifica lo que él mismo crea; no tiene acceso al resto del Drive.
+
+En el servidor:
+```bash
+sudo apt install -y rclone
+rclone config
+```
+Respuestas:
+- `n` (new remote) → name **`gdrive`** → storage **`drive`**
+- client_id y client_secret: vacíos (Enter)
+- scope: **`drive.file`** (la opción "Access to files created by rclone only")
+- service_account_file: vacío · Edit advanced config: `n`
+- **Use web browser to automatically authenticate?** → `n` (el servidor no tiene navegador).
+  rclone imprime un comando `rclone authorize "drive" "eyJ..."`: córrelo **en tu laptop**
+  (instala rclone con `winget install Rclone.Rclone`), inicia sesión en el navegador y pega
+  en el servidor el token que te devuelve.
+- Shared Drive: `n` → `y` para guardar → `q`
+
+Prueba:
+```bash
+chmod 600 ~/.config/rclone/rclone.conf
+rclone mkdir gdrive:codepunk
+rclone lsd gdrive:            # debe listar "codepunk"
+```
+El pipeline sube `salida/*` a `codepunk/<EP>/`. Si el remoto `gdrive` no existe, la etapa se omite sin fallar.

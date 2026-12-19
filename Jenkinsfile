@@ -88,6 +88,21 @@ pipeline {
                 '''
             }
         }
+        stage('Drive') {
+            // Usa el remoto `gdrive` del rclone del usuario codepunk (~/.config/rclone/rclone.conf),
+            // con alcance drive.file: solo ve lo que el propio rclone creó.
+            steps {
+                sh '''
+                    if ! rclone listremotes 2>/dev/null | grep -qx 'gdrive:'; then
+                        echo "rclone sin remoto gdrive: se omite la subida (ver infra/jenkins/README.md)"
+                        exit 0
+                    fi
+                    rclone copy salida/ "gdrive:codepunk/$EP/" --stats-one-line --stats=0
+                    echo "Subido a Drive: codepunk/$EP/"
+                    rclone lsl "gdrive:codepunk/$EP/"
+                '''
+            }
+        }
     }
 
     post {
