@@ -1,0 +1,19 @@
+# Texto EXACTO que se manda a ElevenLabs (las líneas con # se ignoran).
+# {marca} = aquí empieza una animación (puede ir a media frase); el nombre debe
+# existir en T_ESTIMADO de escena.py.
+# Puedes cambiar las palabras libremente; si mueves o quitas una marca, avísame.
+# Estado: BORRADOR (reescríbelo a tu estilo antes de `make voz`).
+
+{gancho}Tu pipeline puede ver los Pods, {logs_403}pero cuando pide sus logs: ¡403!
+
+{ruta}Los logs no son el Pod: son un subresource, una ruta debajo del recurso. {rbac_aparte}Y RBAC lo trata como un recurso aparte: {pods_log}pods diagonal log.
+
+{tabla}Los que más vas a usar: {t_log}pods diagonal log, con get, para ver logs. {t_exec}pods diagonal exec, con create, para entrar al contenedor. {t_pf}pods diagonal portforward, también con create. {t_scale}Y deployments diagonal scale, con update o patch, para escalar.
+
+{trampa}Ojo: exec no es get. {trampa_porque}Abrir una sesión en el Pod es crear algo nuevo. {trampa_rol}Por eso un rol de solo lectura nunca debería incluir pods diagonal exec.
+
+{regla}En la regla, el subresource va junto al recurso: {r_resources}pods y pods diagonal log, {r_verbs}con get y list.
+
+{cierre}Pruébalo con estos comandos de quiubcitiel: {cmd_role}crea el Role con el subresource {cmd_can}y compruébalo con auth can-i y la opción subresource.
+
+{outro}¡Síguenos para más contenido educativo como este! {codepunk}CodePunk
