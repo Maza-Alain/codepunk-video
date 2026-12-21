@@ -8,6 +8,10 @@ Uso en una escena (tiempos absolutos en segundos del audio):
 Dura ~5.6 s desde que empieza; "CodePunk" aparece en `codepunk`.
 El arroba se puede cambiar por red social con `handle=` o con la variable
 de entorno CP_HANDLE.
+
+Para videos personales (sin invitación a seguir ni arroba):
+
+    outro_logo(self, codepunk=..., fin=..., sigue=False, arroba=False)
 """
 import os
 
@@ -38,11 +42,13 @@ def logo_codepunk():
     return logo, icono, lineas, letras
 
 
-def outro_logo(scene, codepunk, fin=None, handle=None, firma="por Alain Maza"):
+def outro_logo(scene, codepunk, fin=None, handle=None, firma="por Alain Maza",
+               sigue=True, arroba=True):
     """Anima el outro. Empieza en el tiempo actual de la escena.
 
     codepunk: segundo absoluto en que la voz dice "CodePunk".
     fin: segundo absoluto en que termina el video (por defecto codepunk + 2.4).
+    sigue / arroba: muestran "Síguenos para más" y el @ de la marca.
     """
     inicio = scene.renderer.time
     handle = handle or HANDLE
@@ -50,14 +56,15 @@ def outro_logo(scene, codepunk, fin=None, handle=None, firma="por Alain Maza"):
 
     logo, icono, lineas, letras = logo_codepunk()
     logo.scale_to_fit_width(7.2).move_to(UP * 0.4)
-    sigue = Text("Síguenos para más", font=FONT, font_size=44, color=WHITE).move_to(UP * 4.6)
-    pie = VGroup(
-        Text(firma, font=FONT, font_size=30, color=MUTED),
-        Text(handle, font=MONO, font_size=34, color=AMBER),
-    ).arrange(DOWN, buff=0.25).next_to(logo, DOWN, buff=0.45)
+    invitacion = Text("Síguenos para más", font=FONT, font_size=44, color=WHITE).move_to(UP * 4.6)
+    pie = VGroup(Text(firma, font=FONT, font_size=30, color=MUTED))
+    if arroba:
+        pie.add(Text(handle, font=MONO, font_size=34, color=AMBER))
+    pie.arrange(DOWN, buff=0.25).next_to(logo, DOWN, buff=0.45)
 
     # 1. "Síguenos para más"
-    scene.play(FadeIn(sigue, shift=UP * 0.2), run_time=0.6)
+    if sigue:
+        scene.play(FadeIn(invitacion, shift=UP * 0.2), run_time=0.6)
 
     # 2. Líneas de velocidad desde la izquierda + la C se dibuja
     _hasta(scene, min(inicio + 0.9, codepunk - 1.6))
