@@ -1,0 +1,17 @@
+# Texto EXACTO que se manda a ElevenLabs (las líneas con # se ignoran).
+# {marca} = aquí empieza una animación; el nombre debe existir en T_ESTIMADO de escena.py.
+# Video personal: sin "síguenos" ni mención de CodePunk en la voz (el outro va en silencio).
+
+{gancho}Esta es la noche más larga del año. {regreso}Y también, el regreso de la luz.
+
+{eje}La Tierra viaja inclinada alrededor del Sol. {contrario}En diciembre, nuestro hemisferio queda inclinado hacia el lado contrario. {bajo}Por eso el Sol pasa más bajo, y los días son más cortos.
+
+{descenso}Desde junio ha ido bajando, un poco cada día. {fondo}Hasta que en diciembre toca su punto más bajo. {quieto}Y ahí, por unos días, parece detenerse. {solsticio}Eso significa solsticio: Sol quieto.
+
+{muerte}Parece morir…
+
+{renace}Y a partir de ahí, los días vuelven a alargarse. {invicto}Por eso los romanos lo festejaban como el Sol Invicto: {vence}el que renace, el que vuelve a vencer a la oscuridad.
+
+{triunfo}Ese es el nuevo Sol. El triunfo de la luz.
+
+{cierre}Y no llega de golpe. {segundos}Empieza justo en la noche más oscura, con apenas unos segundos más de luz cada día. {renacer}Así también se renace.
