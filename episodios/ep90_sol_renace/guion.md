@@ -11,8 +11,9 @@ Video personal, fuera de la serie de Kubernetes. Los números 90+ quedan para es
 | `gancho()` | `gancho` | Noche estrellada y horizonte · "La noche más larga" |
 | | `regreso` | Una línea de luz se abre en el horizonte |
 | `eje()` | `eje` | La Tierra recorre su órbita de junio a diciembre con el eje fijo |
-| | `contrario` | Acercamiento a diciembre: el norte apunta lejos del Sol; paralelos ladeados · 23.4° (causa) |
-| | `bajo` | Se va el 23.4°; persona en México, su horizonte y el Sol a 47° (efecto) · "Sol más bajo · días más cortos" |
+| | `contrario` | Acercamiento a diciembre: el norte apunta lejos del Sol; paralelos ladeados · 23.4° · punto de México |
+| | `bajo` | Vista desde el suelo en México: el Sol baja de 86° (junio) a 47° (diciembre) · "Sol más bajo" |
+| | `cortos` | "días más cortos" |
 | `descenso()` | `descenso` | El arco diario del Sol baja desde el de junio |
 | | `fondo` | Se rotula "diciembre"; el Sol va frenando |
 | | `quieto` | El Sol queda inmóvil |

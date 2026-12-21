@@ -22,6 +22,7 @@ T_ESTIMADO = {
     "eje": 6.8,
     "contrario": 10.2,
     "bajo": 14.4,
+    "cortos": 17.6,
     "descenso": 20.2,
     "fondo": 24.2,
     "quieto": 28.2,
@@ -226,43 +227,60 @@ class Escena(Scene):
                   buff=0, color=SOL, stroke_width=4, max_tip_length_to_length_ratio=0.12)
             for dy in (-1.0, 0, 1.0)
         ])
-        # La causa: 23.4° (se va antes de que aparezca el 47°)
         causa = VGroup(
             DashedLine(c, c + UP * (r * 1.4 + 0.3), color=WHITE, stroke_width=2),
             Arc(radius=r * 1.2, start_angle=PI / 2, angle=-TILT, color=WHITE,
                 stroke_width=3, arc_center=c),
             texto("23.4°", 34).move_to(c + UP * (r * 1.4 + 0.65) + LEFT * 0.3),
         )
-        self.play(FadeIn(sol2), FadeIn(grande, scale=0.8), FadeIn(n), run_time=0.7)
-        self.play(LaggedStart(*[Create(a) for a in rayos], lag_ratio=0.15), FadeIn(causa),
-                  run_time=self.lapso("bajo", 1.0, antes=0.4))
-
-        # El efecto: desde México, el Sol de mediodía queda a 47° del horizonte
-        self.hasta("bajo", antes=0.4)
-        self.play(FadeOut(causa), FadeOut(rayos), run_time=0.4)
         a_mx = PI - TILT - LAT_MX                       # dirección del cenit de México
         mx = c + r * np.array([np.cos(a_mx), np.sin(a_mx), 0])
-        sur = np.array([np.cos(a_mx + PI / 2), np.sin(a_mx + PI / 2), 0])
-        persona = hacer_persona().rotate(a_mx - PI / 2, about_point=ORIGIN).shift(mx)
-        punto = Dot(mx, radius=0.09, color=ROJO)
-        nombre = texto("México", 34, weight=BOLD).move_to([-0.5, mx[1] + 0.95, 0])
-        self.play(FadeIn(punto, scale=2), FadeIn(persona), FadeIn(nombre), run_time=0.6)
+        mexico = VGroup(Dot(mx, radius=0.12, color=ROJO),
+                        texto("México", 34, weight=BOLD).move_to([-0.5, mx[1] + 0.5, 0]))
+        self.play(FadeIn(sol2), FadeIn(grande, scale=0.8), FadeIn(n), run_time=0.7)
+        self.play(LaggedStart(*[Create(a) for a in rayos], lag_ratio=0.15), FadeIn(causa),
+                  run_time=0.9)
+        self.play(FadeIn(mexico[0], scale=2), FadeIn(mexico[1]), run_time=0.5)
+        self.limpiar("bajo")
+        self.desde_el_suelo()
 
-        suelo_mx = Line(mx - sur * 0.6, mx + sur * 1.5, color=FRIO, stroke_width=4)
-        horizonte = texto("horizonte", 24, FRIO).move_to([-1.4, c[1], 0])
-        rayo = Line([-2.5, mx[1], 0], mx, color=SOL, stroke_width=5)
-        self.play(Create(suelo_mx), FadeIn(horizonte), Create(rayo), run_time=0.6)
-        alt = PI / 2 - TILT - LAT_MX
-        arco_alt = Arc(radius=1.1, start_angle=PI, angle=alt, color=WHITE, stroke_width=4,
-                       arc_center=mx)
-        medio = PI + alt / 2
-        alt_t = texto("47°", 38, weight=BOLD).move_to(
-            mx + 1.6 * np.array([np.cos(medio), np.sin(medio), 0]))
-        pie = VGroup(texto("Sol más bajo", 44, SOL, weight=BOLD),
-                     texto("días más cortos", 40, FRIO)).arrange(DOWN, buff=0.3)
-        pie.move_to(DOWN * 2.2)
-        self.play(Create(arco_alt), FadeIn(alt_t), FadeIn(pie[0], shift=UP * 0.2), run_time=0.6)
-        self.play(FadeIn(pie[1], shift=UP * 0.2), run_time=0.5)
+    def desde_el_suelo(self):
+        """El efecto, visto por alguien parado en México: junio 86° contra diciembre 47°."""
+        pie = np.array([1.8, HORIZONTE, 0])
+        dist = 5.6
+        jun_a, dic_a = PI / 2 + TILT - LAT_MX, PI / 2 + TILT + LAT_MX   # desde la derecha
+
+        def punto(a, d=dist):
+            return pie + d * np.array([np.cos(a), np.sin(a), 0])
+
+        persona = hacer_persona().scale(2.6, about_point=ORIGIN).set_stroke(width=8).shift(pie)
+        persona[-1].set_stroke(width=0)
+        fantasma = Circle(radius=0.5, color=ORO, stroke_width=3, fill_color=ORO,
+                          fill_opacity=0.25).move_to(punto(jun_a))
+        guia = DashedLine(punto(jun_a, 2.0), punto(jun_a, dist - 0.6), color=ORO,
+                          stroke_width=2, stroke_opacity=0.6)
+        jun = VGroup(texto("junio", 32, ORO), texto("86°", 36, ORO, weight=BOLD)
+                     ).arrange(DOWN, buff=0.15).move_to(punto(jun_a) + RIGHT * 1.75)
+        sol = hacer_sol(0.5).move_to(punto(jun_a))
+        self.play(FadeIn(hacer_suelo()), FadeIn(hacer_linea()), FadeIn(persona), FadeIn(guia),
+                  FadeIn(fantasma), FadeIn(jun), FadeIn(sol), run_time=0.5)
+
+        # El Sol de mediodía baja de su lugar de junio al de diciembre
+        t1 = texto("Sol más bajo", 44, SOL, weight=BOLD).move_to(DOWN * 3.5).set_z_index(7)
+        self.play(Rotate(sol, dic_a - jun_a, about_point=pie), FadeIn(t1, shift=UP * 0.2),
+                  run_time=self.lapso("cortos", 1.6, 0.7, antes=0.5))
+        alt = PI - dic_a
+        medio = PI - alt / 2
+        rayo = Line(punto(dic_a, dist - 0.6), pie, color=SOL, stroke_width=4)
+        arco_alt = Arc(radius=1.5, start_angle=PI, angle=-alt, color=WHITE, stroke_width=4,
+                       arc_center=pie)
+        dic = texto("diciembre", 32, SOL).move_to(punto(dic_a) + UP * 1.55)
+        grados = texto("47°", 42, weight=BOLD).move_to(punto(medio, 2.2))
+        self.play(Create(rayo), Create(arco_alt), FadeIn(dic), FadeIn(grados), run_time=0.5)
+
+        self.hasta("cortos")
+        t2 = texto("días más cortos", 40, FRIO).move_to(DOWN * 4.35).set_z_index(7)
+        self.play(FadeIn(t2, shift=UP * 0.2), run_time=0.5)
         self.limpiar("descenso")
 
     # ---------------------------------------------------------------- el Sol baja

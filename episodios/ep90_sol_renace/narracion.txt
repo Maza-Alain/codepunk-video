@@ -4,7 +4,7 @@
 
 {gancho}Esta es la noche más larga del año. {regreso}Y también, el regreso de la luz.
 
-{eje}La Tierra viaja inclinada alrededor del Sol. {contrario}En diciembre, nuestro hemisferio queda inclinado hacia el lado contrario. {bajo}Por eso el Sol pasa más bajo, y los días son más cortos.
+{eje}La Tierra viaja inclinada alrededor del Sol. {contrario}En diciembre, nuestro hemisferio queda inclinado hacia el lado contrario. {bajo}Por eso el Sol pasa más bajo, {cortos}y los días son más cortos.
 
 {descenso}Desde junio ha ido bajando, un poco cada día. {fondo}Hasta que en diciembre toca su punto más bajo. {quieto}Y ahí, por unos días, parece detenerse. {solsticio}Eso significa solsticio: Sol quieto.
 
