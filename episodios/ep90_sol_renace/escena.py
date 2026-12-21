@@ -3,7 +3,7 @@ import random
 
 import numpy as np
 from manim import (
-    BOLD, DEGREES, DOWN, LEFT, PI, RIGHT, UP, AnnularSector, Arc, Arrow, Circle,
+    BOLD, DEGREES, DOWN, LEFT, ORIGIN, PI, RIGHT, UP, AnnularSector, Arc, Arrow, Circle,
     Create, DashedLine, Dot, Ellipse, FadeIn, FadeOut, GrowFromCenter, LaggedStart, Line,
     ParametricFunction, Polygon, Rectangle, Restore, Rotate, Scene, Text, ValueTracker,
     VGroup, always_redraw, rate_functions,
@@ -47,8 +47,10 @@ FRIO = "#85B8EC"
 TIERRA = "#3F7FC4"
 SUELO = "#080B13"
 ALBA = "#4A2F26"
+ROJO = "#FF5C5C"
 
 TILT = 23.44 * DEGREES
+LAT_MX = 19.4 * DEGREES
 HORIZONTE = -2.5
 NORTE = np.array([np.sin(TILT), np.cos(TILT), 0])  # el eje, siempre hacia el mismo lado
 
@@ -71,15 +73,32 @@ def hacer_sol(r):
 
 
 def hacer_tierra(centro, r, hacia_sol):
-    """Tierra con eje fijo y la mitad opuesta al Sol en sombra. hacia_sol: ángulo."""
+    """Tierra con eje fijo, paralelos ladeados y la mitad opuesta al Sol en sombra. hacia_sol: ángulo."""
     globo = Circle(radius=r, stroke_width=0, fill_color=TIERRA, fill_opacity=1)
     noche = AnnularSector(inner_radius=0, outer_radius=r, angle=PI, start_angle=hacia_sol + PI / 2,
                           stroke_width=0, fill_color=SUELO, fill_opacity=0.72)
     perp = np.array([NORTE[1], -NORTE[0], 0])
-    ecuador = Line(-perp * r, perp * r, color=WHITE, stroke_width=2, stroke_opacity=0.45)
+    # Ecuador, trópicos y círculos polares: hacen visible la inclinación
+    paralelos = VGroup(*[
+        Line(NORTE * r * np.sin(la) - perp * r * np.cos(la),
+             NORTE * r * np.sin(la) + perp * r * np.cos(la), color=WHITE,
+             stroke_width=3 if la == 0 else 2, stroke_opacity=0.65 if la == 0 else 0.35)
+        for la in (0, TILT, -TILT, PI / 2 - TILT, TILT - PI / 2)
+    ])
     eje = Line(-NORTE * r * 1.4, NORTE * r * 1.4, color=ORO, stroke_width=4)
     punta = Dot(NORTE * r * 1.4, radius=0.07, color=ORO)
-    return VGroup(eje, globo, noche, ecuador, punta).shift(centro)
+    return VGroup(eje, globo, noche, paralelos, punta).shift(centro)
+
+
+def hacer_persona():
+    """Figura de pie con los pies en el origen (0.62 de alto)."""
+    def trazo(a, b):
+        return Line([*a, 0], [*b, 0], color=WHITE, stroke_width=4)
+    return VGroup(
+        trazo((-0.09, 0), (0, 0.2)), trazo((0.09, 0), (0, 0.2)), trazo((0, 0.2), (0, 0.42)),
+        trazo((-0.12, 0.32), (0.12, 0.32)),
+        Circle(radius=0.09, stroke_width=0, fill_color=WHITE, fill_opacity=1).move_to(UP * 0.52),
+    )
 
 
 def altura(p):
@@ -198,30 +217,52 @@ class Escena(Scene):
         self.limpiar("contrario")
 
         # Acercamiento: en diciembre el norte queda inclinado al lado contrario del Sol
-        c, r = np.array([1.5, 2.2, 0]), 1.6
-        sol2 = hacer_sol(0.6).move_to([-3.7, 2.2, 0])
+        c, r = np.array([1.9, 2.4, 0]), 2.0
+        sol2 = hacer_sol(0.6).move_to([-3.7, c[1], 0])
         grande = hacer_tierra(c, r, PI)
         n = texto("N", 34, ORO, weight=BOLD).move_to(c + NORTE * (r * 1.4 + 0.4))
         rayos = VGroup(*[
-            Arrow([-2.2, 2.2 + dy, 0], [c[0] - np.sqrt(r ** 2 - dy ** 2) - 0.05, 2.2 + dy, 0],
+            Arrow([-2.1, c[1] + dy, 0], [c[0] - np.sqrt(r ** 2 - dy ** 2) - 0.05, c[1] + dy, 0],
                   buff=0, color=SOL, stroke_width=4, max_tip_length_to_length_ratio=0.12)
-            for dy in (-0.9, 0, 0.9)
+            for dy in (-1.0, 0, 1.0)
         ])
-        vertical = DashedLine(c, c + UP * (r * 1.4 + 0.3), color=WHITE, stroke_width=2)
-        abre = Arc(radius=r * 1.2, start_angle=PI / 2, angle=-TILT, color=WHITE,
-                   stroke_width=3, arc_center=c)
-        grados = texto("23.4°", 30).move_to(c + UP * (r * 1.4 + 0.65) + LEFT * 0.3)
+        # La causa: 23.4° (se va antes de que aparezca el 47°)
+        causa = VGroup(
+            DashedLine(c, c + UP * (r * 1.4 + 0.3), color=WHITE, stroke_width=2),
+            Arc(radius=r * 1.2, start_angle=PI / 2, angle=-TILT, color=WHITE,
+                stroke_width=3, arc_center=c),
+            texto("23.4°", 34).move_to(c + UP * (r * 1.4 + 0.65) + LEFT * 0.3),
+        )
         self.play(FadeIn(sol2), FadeIn(grande, scale=0.8), FadeIn(n), run_time=0.7)
-        self.play(LaggedStart(*[Create(a) for a in rayos], lag_ratio=0.15),
-                  FadeIn(vertical), Create(abre), FadeIn(grados),
-                  run_time=self.lapso("bajo", 1.2))
+        self.play(LaggedStart(*[Create(a) for a in rayos], lag_ratio=0.15), FadeIn(causa),
+                  run_time=self.lapso("bajo", 1.0, antes=0.4))
 
-        self.hasta("bajo")
+        # El efecto: desde México, el Sol de mediodía queda a 47° del horizonte
+        self.hasta("bajo", antes=0.4)
+        self.play(FadeOut(causa), FadeOut(rayos), run_time=0.4)
+        a_mx = PI - TILT - LAT_MX                       # dirección del cenit de México
+        mx = c + r * np.array([np.cos(a_mx), np.sin(a_mx), 0])
+        sur = np.array([np.cos(a_mx + PI / 2), np.sin(a_mx + PI / 2), 0])
+        persona = hacer_persona().rotate(a_mx - PI / 2, about_point=ORIGIN).shift(mx)
+        punto = Dot(mx, radius=0.09, color=ROJO)
+        nombre = texto("México", 34, weight=BOLD).move_to([-0.5, mx[1] + 0.95, 0])
+        self.play(FadeIn(punto, scale=2), FadeIn(persona), FadeIn(nombre), run_time=0.6)
+
+        suelo_mx = Line(mx - sur * 0.6, mx + sur * 1.5, color=FRIO, stroke_width=4)
+        horizonte = texto("horizonte", 24, FRIO).move_to([-1.4, c[1], 0])
+        rayo = Line([-2.5, mx[1], 0], mx, color=SOL, stroke_width=5)
+        self.play(Create(suelo_mx), FadeIn(horizonte), Create(rayo), run_time=0.6)
+        alt = PI / 2 - TILT - LAT_MX
+        arco_alt = Arc(radius=1.1, start_angle=PI, angle=alt, color=WHITE, stroke_width=4,
+                       arc_center=mx)
+        medio = PI + alt / 2
+        alt_t = texto("47°", 38, weight=BOLD).move_to(
+            mx + 1.6 * np.array([np.cos(medio), np.sin(medio), 0]))
         pie = VGroup(texto("Sol más bajo", 44, SOL, weight=BOLD),
                      texto("días más cortos", 40, FRIO)).arrange(DOWN, buff=0.3)
         pie.move_to(DOWN * 2.2)
-        self.play(FadeIn(pie[0], shift=UP * 0.2), run_time=0.6)
-        self.play(FadeIn(pie[1], shift=UP * 0.2), run_time=0.6)
+        self.play(Create(arco_alt), FadeIn(alt_t), FadeIn(pie[0], shift=UP * 0.2), run_time=0.6)
+        self.play(FadeIn(pie[1], shift=UP * 0.2), run_time=0.5)
         self.limpiar("descenso")
 
     # ---------------------------------------------------------------- el Sol baja
@@ -347,11 +388,12 @@ class Escena(Scene):
         self.hasta("renacer")
         frase = texto("Así también se renace", 50, WHITE, weight=BOLD).move_to(UP * 3.2)
         self.play(FadeIn(frase, shift=UP * 0.2), run_time=0.9)
-        self.hasta("fin", antes=COLA - 0.8)   # respira 0.8 s después de la voz
-        self.borrar(0.8)
+        self.hasta("fin", antes=COLA - 0.4)   # respira 0.4 s después de la voz
+        self.borrar(0.4)
 
     # ---------------------------------------------------------------- outro
     def outro(self):
-        """Solo el logo y la firma, en silencio."""
+        """Solo el logo y la firma, en silencio (3 s)."""
         t = self.renderer.time
-        outro_logo(self, codepunk=t + 1.7, fin=t + 5.0, sigue=False, arroba=False)
+        outro_logo(self, codepunk=t + 0.95, fin=t + 3.0, sigue=False, arroba=False,
+                   ritmo=0.6)
