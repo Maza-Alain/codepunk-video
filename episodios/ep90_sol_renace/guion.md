@@ -3,7 +3,7 @@
 Video personal, fuera de la serie de Kubernetes. Los números 90+ quedan para especiales.
 
 - **Lo que se dice:** `narracion.txt`.
-- **Duración:** ~66 s de voz estimados + ~3 s de outro en silencio.
+- **Duración:** ~70 s de voz estimados + ~3 s de outro en silencio.
 - **Outro:** solo logo y "por Alain Maza" (`sigue=False, arroba=False`).
 
 | Fase en `escena.py` | Marca | Pantalla |
@@ -25,7 +25,7 @@ Video personal, fuera de la serie de Kubernetes. Los números 90+ quedan para es
 | | `triunfo` | "El triunfo de la luz"; los rayos giran |
 | `cierre()` | `cierre` | De nuevo la noche y la línea de luz |
 | | `segundos` | El Sol asoma muy despacio |
-| | `renacer` | "Así también se renace" |
+| | `salir` | "La luz siempre vuelve a salir" |
 
 ## Notas
 - El arco baja con la forma de un coseno, como la declinación solar: por eso frena solo al llegar a diciembre.

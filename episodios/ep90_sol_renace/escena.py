@@ -34,8 +34,8 @@ T_ESTIMADO = {
     "triunfo": 50.4,
     "cierre": 55.2,
     "segundos": 57.6,
-    "renacer": 64.4,
-    "fin": 67.8,      # fin de la voz + COLA
+    "salir": 67.6,
+    "fin": 71.6,      # fin de la voz + COLA
 }
 T, VOZ = cargar_tiempos("ep90_sol_renace", T_ESTIMADO)
 LIMPIAR = 0.5
@@ -401,10 +401,10 @@ class Escena(Scene):
         self.add(sol)
         self.play(sol.animate.move_to([0, HORIZONTE + 0.1, 0]), cielo.animate.set_fill(ALBA),
                   rate_func=rate_functions.ease_in_out_sine,
-                  run_time=self.lapso("renacer", 7.0, 1.0))
+                  run_time=self.lapso("salir", 12.0, 1.0))
 
-        self.hasta("renacer")
-        frase = texto("Así también se renace", 50, WHITE, weight=BOLD).move_to(UP * 3.2)
+        self.hasta("salir")
+        frase = texto("La luz siempre vuelve a salir", 50, WHITE, weight=BOLD).move_to(UP * 3.2)
         self.play(FadeIn(frase, shift=UP * 0.2), run_time=0.9)
         self.hasta("fin", antes=COLA - 0.4)   # respira 0.4 s después de la voz
         self.borrar(0.4)

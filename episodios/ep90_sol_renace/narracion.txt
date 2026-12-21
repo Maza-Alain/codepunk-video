@@ -14,4 +14,4 @@
 
 {triunfo}Ese es el nuevo Sol. El triunfo de la luz.
 
-{cierre}Y no llega de golpe. {segundos}Empieza justo en la noche más oscura, con apenas unos segundos más de luz cada día. {renacer}Así también se renace.
+{cierre}Y no llega de golpe. {segundos}Empieza justo en la noche más larga, con apenas unos segundos más de luz cada día, simbolizando que después de los momentos más oscuros, {salir}la luz siempre vuelve a salir.
