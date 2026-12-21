@@ -43,12 +43,13 @@ def logo_codepunk():
 
 
 def outro_logo(scene, codepunk, fin=None, handle=None, firma="por Alain Maza",
-               sigue=True, arroba=True):
+               sigue=True, arroba=True, ritmo=1.0):
     """Anima el outro. Empieza en el tiempo actual de la escena.
 
     codepunk: segundo absoluto en que la voz dice "CodePunk".
     fin: segundo absoluto en que termina el video (por defecto codepunk + 2.4).
     sigue / arroba: muestran "Síguenos para más" y el @ de la marca.
+    ritmo: multiplica la duración de las animaciones (0.6 = más rápido).
     """
     inicio = scene.renderer.time
     handle = handle or HANDLE
@@ -75,15 +76,15 @@ def outro_logo(scene, codepunk, fin=None, handle=None, firma="por Alain Maza",
         LaggedStart(*[linea.animate.restore() for linea in lineas], lag_ratio=0.12,
                     rate_func=rate_functions.ease_out_cubic),
         DrawBorderThenFill(icono, stroke_color=LOGO_TURQUESA),
-        run_time=1.4,
+        run_time=1.4 * ritmo,
     )
 
     # 3. "CodePunk" letra por letra cuando lo dice la voz
     _hasta(scene, codepunk - 0.15)
     scene.play(LaggedStart(*[FadeIn(c, shift=UP * 0.25) for c in letras], lag_ratio=0.1),
-               run_time=0.8)
+               run_time=0.8 * ritmo)
 
     # 4. Pulso del ícono + firma y arroba
-    scene.play(icono.animate.scale(1.06), rate_func=rate_functions.there_and_back, run_time=0.4)
-    scene.play(FadeIn(pie, shift=UP * 0.15), run_time=0.5)
+    scene.play(icono.animate.scale(1.06), rate_func=rate_functions.there_and_back, run_time=0.4 * ritmo)
+    scene.play(FadeIn(pie, shift=UP * 0.15), run_time=0.5 * ritmo)
     _hasta(scene, fin)
