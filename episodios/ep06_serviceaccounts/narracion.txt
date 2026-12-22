@@ -1,0 +1,21 @@
+# Texto EXACTO que se manda a ElevenLabs (las líneas con # se ignoran).
+# {marca} = aquí empieza una animación (puede ir a media frase); el nombre debe
+# existir en T_ESTIMADO de escena.py.
+# Puedes cambiar las palabras libremente; si mueves o quitas una marca, avísame.
+# Estado: BORRADOR (reescríbelo a tu estilo antes de `make voz`).
+
+{gancho}Tu Pod tiene una credencial para hablar con el API, {nunca}aunque nunca se la diste.
+
+{sa_default}Todo Pod corre bajo una ServiceAccount. {default}Si no indicas una, usa la llamada default. {monta}Y Kubernetes monta su token dentro del contenedor, {ruta}en esta ruta.
+
+{archivos}Ahí hay tres archivos: {f_token}el token, para autenticarse con el API; {f_ca}el certificado del cluster, para confiar en él; {f_ns}y el namespace del Pod.
+
+{proyectado}Ese token no es un Secret fijo: {caduca}caduca y Kubernetes lo renueva solo.
+
+{automount}Si tu Pod no habla con el API, no necesita esa credencial. {af_false}Con automountServiceAccountToken en false, el token no se monta. {af_porque}Así, si alguien entra al contenedor, no encuentra nada que robar.
+
+{rbac}El token es la credencial; {rbac_decide}RBAC decide qué puede hacer con ella.
+
+{cierre}Compruébalo con este comando de quiubcitiel: {cmd}lista los archivos que montó el Pod.
+
+{outro}¡Síguenos para más contenido educativo como este! {codepunk}CodePunk
