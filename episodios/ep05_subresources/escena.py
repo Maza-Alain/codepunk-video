@@ -158,7 +158,7 @@ class Escena(Scene):
 
     # ---------------------------------------------------------------- 2
     def tabla(self):
-        self.sec = seccion(2, "Los del CKAD")
+        self.sec = seccion(2, "Los más usados")
         anchos = (3.5, 2.0, 2.9)   # subresource · verbo · kubectl  (total 8.4)
         h_cab, h_fila = 0.9, 1.15
         x0 = -sum(anchos) / 2
@@ -282,7 +282,7 @@ class Escena(Scene):
             "role.rbac.authorization.k8s.io/\nlog-reader created",
             salida_size=20, t2c={"pods/log": AMBER},
         )
-        enlace = nota("(+ RoleBinding a ci-bot, como en el EP03)", MUTED, 24)
+        enlace = nota("(+ un RoleBinding del Role a ci-bot)", MUTED, 24)
         probar = Terminal(
             "kubectl auth can-i get pods \\\n"
             "    --subresource=log -n dev \\\n"
